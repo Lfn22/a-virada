@@ -1,0 +1,30 @@
+{
+  "name": "a-grande-virada",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:meta": "node scripts/gerar-paginas-meta.mjs && tsc --noEmit && vite build --config vite.meta.config.ts",
+    "build:tudo": "npm run build && npm run build:meta",
+    "teste:meta": "node testes/meta.cjs",
+    "teste:org": "node testes/organica.cjs",
+    "teste:dobra": "node testes/primeira-dobra.cjs"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "playwright": "^1.47.0"
+  }
+}

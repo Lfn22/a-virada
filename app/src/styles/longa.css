@@ -1,0 +1,808 @@
+/* Página K: página longa no estilo de página de vendas. Primeiro o celular; desktop a partir de 960 px. */
+
+/* ---------- Espaço para preencher ---------- */
+.fill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px dashed rgba(253, 195, 5, 0.65);
+  border-radius: 12px;
+  background: rgba(253, 195, 5, 0.06);
+  text-align: left;
+}
+
+.fill--inline {
+  padding: 10px 12px;
+}
+
+.fill__tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.fill__text {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Topo ---------- */
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.lp-hero__photo {
+  height: 236px;
+  /* Celular: mesma linha do desktop, Victor grande sobre o fundo do tribunal. */
+  background:
+    url('../assets/victor-azul-mic.webp') 62% 8px / auto 150% no-repeat,
+    radial-gradient(ellipse 60% 58% at 58% 40%, rgba(253, 195, 5, 0.22) 0%, rgba(160, 110, 10, 0.08) 42%, rgba(8, 9, 11, 0) 75%),
+    linear-gradient(180deg, rgba(8, 9, 11, 0.25) 0%, rgba(8, 9, 11, 0.15) 60%, rgba(8, 9, 11, 0.5) 100%),
+    url('../assets/k-tribunal-m.webp') 70% center / cover no-repeat,
+    var(--bg);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+
+.lp-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: -62px auto 0;
+  padding: 0 20px 36px;
+}
+
+.lp-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  text-align: center;
+}
+
+.lp-hero__copy .hero__logo {
+  width: 176px;
+}
+
+.lp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-tags li {
+  padding: 5px 11px;
+  border: 1px solid rgba(253, 195, 5, 0.55);
+  border-radius: 999px;
+  background: rgba(8, 9, 11, 0.7);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.lp-hero__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lp-hero__promise {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.36;
+  color: var(--text);
+}
+
+ /* Título, promessa, botão e os selos abaixo dele (celular e desktop). */
+.lp-hero__promise {
+  order: 0;
+}
+
+.lp-hero__copy .lp-cta {
+  order: 1;
+}
+
+.lp-badges {
+  order: 2;
+}
+
+.lp-badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-badges li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  border-radius: 10px;
+  background: rgba(23, 25, 29, 0.85);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.lp-badges svg {
+  flex: none;
+  color: var(--gold);
+}
+
+.lp-cta {
+  width: 100%;
+  min-height: 66px;
+  font-size: 18px;
+}
+
+/* ---------- Seções ---------- */
+.lp-sec {
+  position: relative;
+  isolation: isolate;
+  padding: 48px 20px;
+  background: var(--bg);
+}
+
+.lp-sec--alt {
+  background: #0e1013;
+  border-top: 1px solid rgba(238, 242, 248, 0.08);
+  border-bottom: 1px solid rgba(238, 242, 248, 0.08);
+}
+
+.lp-sec--painel::before,
+.lp-sec--biblioteca::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.lp-sec--painel::before {
+  background: url('../assets/k-painel-m.webp') 85% center / cover no-repeat;
+}
+
+.lp-sec--painel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.6) 14%, rgba(8, 9, 11, 0.6) 86%, var(--bg) 100%);
+}
+
+.lp-sec__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.lp-sec__kicker {
+  margin: 0 0 -12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.lp-sec__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Aulas numeradas */
+.lp-lessons {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-lesson {
+  display: flex;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.lp-lesson__num {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.lp-lesson__meta {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lp-lesson__text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* Números grandes */
+.lp-stats {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid rgba(253, 195, 5, 0.35);
+  border-radius: 14px;
+  background: rgba(8, 9, 11, 0.72);
+}
+
+.lp-stats strong {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.lp-stats span {
+  font-size: 16px;
+  color: var(--text);
+}
+
+/* Itens com título */
+.lp-items {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.lp-item svg {
+  flex: none;
+  color: var(--gold);
+}
+
+.lp-item strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 17px;
+}
+
+.lp-item span {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.lp-item strong {
+  color: var(--text);
+}
+
+.lp-item--fill {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Carta curta */
+.lp-pitch p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Depoimentos */
+.lp-testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-testimonial__video {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 9 / 14;
+  padding: 8px;
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #1d1f24, #0b0c0e);
+}
+
+.lp-testimonial__play {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(253, 195, 5, 0.9);
+  transform: translate(-50%, -50%);
+}
+
+.lp-testimonial__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-width: 9px 0 9px 15px;
+  border-style: solid;
+  border-color: transparent transparent transparent #08090b;
+  transform: translate(-50%, -50%);
+}
+
+.lp-testimonial .fill__text {
+  font-size: 13px;
+}
+
+/* Resumo */
+.lp-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px;
+  border: 1px solid rgba(253, 195, 5, 0.45);
+  border-radius: 18px;
+  background: rgba(8, 9, 11, 0.82);
+}
+
+.lp-summary__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-summary__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(238, 242, 248, 0.1);
+  font-size: 16px;
+}
+
+.lp-summary__list strong {
+  flex: none;
+  color: var(--gold);
+}
+
+.lp-summary__price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0 0;
+}
+
+.lp-summary__price span {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lp-summary__price strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.lp-summary__note {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Perguntas frequentes */
+.lp-faq {
+  display: grid;
+  gap: 10px;
+}
+
+.lp-faq__item {
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.lp-faq__item summary {
+  position: relative;
+  padding: 16px 44px 16px 16px;
+  font-weight: 700;
+  font-size: 17px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lp-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq__item summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--gold);
+  transform: translateY(-50%);
+}
+
+.lp-faq__item[open] summary::after {
+  content: '−';
+}
+
+.lp-faq__item p {
+  margin: 0;
+  padding: 0 16px 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lp-faq__item .fill {
+  width: auto;
+  margin: 0 16px 16px;
+}
+
+/* Fechamento */
+.lp-closing {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 20px 64px;
+}
+
+.lp-closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('../assets/k-biblioteca-m.webp') 20% center / cover no-repeat;
+}
+
+.lp-closing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.55) 30%, rgba(8, 9, 11, 0.7) 100%);
+}
+
+.lp-closing__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lp-closing__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Barra fixa embaixo */
+.lp-sticky {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(253, 195, 5, 0.4);
+  background: rgba(8, 9, 11, 0.96);
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+
+.lp-sticky--on {
+  transform: none;
+}
+
+.lp-sticky__text {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lp-sticky__btn {
+  flex: none;
+  width: auto;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Espaço para a barra fixa não cobrir o rodapé */
+.page--longa .footer {
+  padding-bottom: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sticky {
+    transition: none;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 960px) {
+  /* Como na referência: título, promessa, botão e os selos abaixo dele. */
+  .lp-hero__promise {
+    order: 0;
+  }
+
+  .lp-hero__copy .lp-cta {
+    order: 1;
+  }
+
+  .lp-badges {
+    order: 2;
+  }
+
+
+  .lp-hero {
+    /* Como na referência, sobre o fundo do tribunal: luz atrás do Victor; ele grande, da cintura para cima, cortado pela base da dobra. */
+    min-height: 720px;
+    background:
+      linear-gradient(180deg, rgba(8, 9, 11, 0) 86%, var(--bg) 100%),
+      url('../assets/victor-azul-mic.webp') right max(24px, calc(50% - 640px)) top 48px / auto 118% no-repeat,
+      radial-gradient(ellipse 30% 55% at 76% 42%, rgba(253, 195, 5, 0.22) 0%, rgba(160, 110, 10, 0.08) 40%, rgba(8, 9, 11, 0) 72%),
+      linear-gradient(90deg, rgba(8, 9, 11, 0.88) 0%, rgba(8, 9, 11, 0.62) 42%, rgba(8, 9, 11, 0.15) 70%, rgba(8, 9, 11, 0.3) 100%),
+      url('../assets/k-tribunal.webp') center / cover no-repeat,
+      var(--bg);
+  }
+
+  .lp-hero__photo {
+    display: none;
+  }
+
+  .lp-hero__inner {
+    position: relative;
+    max-width: none;
+    margin: 0;
+    padding: 64px 0 56px;
+  }
+
+  .lp-hero__copy {
+    align-items: flex-start;
+    width: 520px;
+    margin-left: max(40px, calc(50% - 600px));
+    text-align: left;
+  }
+
+  .lp-tags {
+    justify-content: flex-start;
+  }
+
+  .lp-hero__copy .hero__logo {
+    align-self: flex-start;
+    width: 300px;
+  }
+
+  .lp-hero__headline {
+    font-size: 40px;
+  }
+
+  .lp-hero__promise {
+    font-size: 19px;
+  }
+
+  .lp-badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-cta {
+    width: auto;
+    min-width: 420px;
+    padding: 0 36px;
+  }
+
+  .lp-sec {
+    padding: 72px 40px;
+  }
+
+  .lp-sec__title {
+    font-size: 36px;
+  }
+
+  .lp-sec__inner > .lp-cta,
+  .lp-summary .lp-cta,
+  .lp-closing__inner .lp-cta {
+    align-self: center;
+  }
+
+  .lp-lessons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lp-lesson {
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .lp-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lp-stats li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .lp-stats strong {
+    font-size: 46px;
+  }
+
+  .lp-sec--painel::before {
+    background-image: url('../assets/k-painel.webp');
+    background-position: center;
+  }
+
+  .lp-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lp-pitch {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .lp-testimonials {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .lp-summary {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 30px;
+  }
+
+  .lp-faq {
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .lp-closing {
+    padding: 96px 40px;
+  }
+
+  .lp-closing::before {
+    background-image: url('../assets/k-biblioteca.webp');
+    background-position: center bottom;
+  }
+
+  .lp-closing__title {
+    font-size: 36px;
+  }
+
+  .lp-closing__inner .fill {
+    max-width: 520px;
+  }
+
+  .lp-sticky {
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .lp-sticky__text {
+    flex: none;
+    font-size: 16px;
+  }
+
+  .lp-sticky__btn {
+    padding: 0 28px;
+    font-size: 15px;
+  }
+}
+
+/* Textos corridos justificados (ajuste feito no canvas). */
+.page--longa .lp-hero__promise,
+.page--longa .lp-lesson__text,
+.page--longa .lp-pitch p,
+.page--longa .prof p,
+.page--longa .icon-list span {
+  text-align: justify;
+}
+
+/* Celular: fechamento centralizado e mais longe do rodapé (ajuste feito no canvas). */
+@media (max-width: 959px) {
+  .lp-closing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 560px;
+    padding: 80px 20px 112px;
+  }
+
+  .lp-closing .fill {
+    text-align: center;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-meta
+.env
+# geradas por scripts/gerar-paginas-meta.mjs a cada build:meta
+a-virada-inscricao-meta-*/
+a-virada-obrigado-meta/
+# saídas dos testes
+testes/saida/

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Google Tag Manager: só carrega se VITE_GTM_ID estiver preenchido no .env -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      (function (id) {
+        if (!/^GTM-[A-Z0-9]+$/.test(id)) return;
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", id);
+      })("%VITE_GTM_ID%");
+    </script>
+    <!-- Pixel da Meta: só nas páginas da Meta. Aqui (orgânica) o ID fica vazio e o Pixel não carrega;
+         o scripts/gerar-paginas-meta.mjs troca o marcador pelo VITE_META_PIXEL_ID nas páginas da Meta. -->
+    <script>
+      (function (id) {
+        if (!/^[0-9]{10,20}$/.test(id)) return;
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return;
+          n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+          t = b.createElement(e); t.async = !0; t.src = v;
+          s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", id);
+        fbq("track", "PageView");
+      })(/*meta-pixel*/"");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090B" />
+    <link rel="icon" type="image/png" href="/src/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/src/assets/apple-touch-icon.png" />
+    <title>Inscrição recebida | A Grande Virada do Direito Previdenciário</title>
+    <meta name="description" content="Faltam 2 passos para confirmar sua inscrição." />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/obrigado.tsx"></script>
+  </body>
+</html>
