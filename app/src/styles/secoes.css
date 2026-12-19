@@ -1,0 +1,1664 @@
+/* Blocos das páginas novas: formulário na página, seções longas, carta e fechamento.
+   Mesma linguagem da página original; primeiro o celular, desktop a partir de 960 px. */
+
+/* ---------- Contador regressivo do topo ---------- */
+.contador {
+  background: #000;
+  border-bottom: 1px solid rgba(253, 195, 5, 0.4);
+}
+
+/* ---------- Faixa do topo parada ---------- */
+.ticker--fixo {
+  margin: 0;
+  padding: 11px 18px;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ticker--fixo .ticker__item {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+}
+
+/* Com formulário na dobra, o texto encolhe um pouco para o botão subir. */
+.hero--form .hero__promise {
+  font-size: 17px;
+}
+
+/* ---------- Logo com subtítulo em texto ---------- */
+.hero__logo--sub {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero__logo--sub img {
+  width: 100%;
+}
+
+.hero__logo-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.hero__logo-sub::before,
+.hero__logo-sub::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gold);
+}
+
+/* ---------- Linha acima do botão ---------- */
+.hero__cta-lead {
+  margin: 2px 0 -8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ---------- Primeira dobra com formulário ---------- */
+.hero__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero__badge {
+  align-self: center;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(253, 195, 5, 0.12);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.chip--date {
+  align-self: center;
+  margin: 0;
+}
+
+.hero__note {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.hero__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  border: 1px solid rgba(253, 195, 5, 0.42);
+  border-radius: 16px;
+  background: rgba(23, 25, 29, 0.82);
+  scroll-margin-top: 24px;
+}
+
+.hero__form-lead {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.hero__tagline {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero__terms {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.hero--only {
+  flex-grow: 1;
+}
+
+/* ---------- Seções de conteúdo ---------- */
+.sec {
+  padding: 44px 20px;
+  background: var(--bg);
+}
+
+.sec--alt {
+  background: #0e1013;
+  border-top: 1px solid rgba(238, 242, 248, 0.08);
+  border-bottom: 1px solid rgba(238, 242, 248, 0.08);
+}
+
+.sec__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+.sec__kicker {
+  margin: 0 0 -10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.sec__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sec__cta {
+  min-height: 72px;
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px;
+  border: 1px solid rgba(238, 242, 248, 0.16);
+  border-radius: 14px;
+  background: rgba(23, 25, 29, 0.72);
+}
+
+.tcard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.tcard__label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.tcard__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.tcard__text strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tcard__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.icon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #dfe3ea;
+}
+
+.icon-list svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.duo {
+  display: grid;
+  gap: 28px;
+}
+
+.duo__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+/* ---------- Carta do Victor ---------- */
+.letter {
+  padding: 44px 20px;
+  background: var(--bg);
+}
+
+.letter__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+.letter__photo {
+  align-self: center;
+  width: min(250px, 68%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid rgba(253, 195, 5, 0.38);
+  border-radius: 16px;
+}
+
+.letter__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.letter__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.letter__body p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Fechamento ---------- */
+.closing {
+  padding: 44px 20px 56px;
+  border-top: 1px solid rgba(253, 195, 5, 0.28);
+  background: radial-gradient(420px 260px at 50% 0%, rgba(253, 195, 5, 0.16), rgba(253, 195, 5, 0) 72%), var(--deep);
+}
+
+.closing__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.closing__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.closing__sub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.closing__lead {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 960px) {
+  .ticker--fixo {
+    padding: 13px 24px;
+  }
+
+  .ticker--fixo .ticker__item {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+  }
+
+  .hero--form .hero__promise {
+    font-size: 21px;
+  }
+
+  .hero__logo-sub {
+    font-size: 15px;
+  }
+
+  .hero__headline {
+    font-size: 40px;
+    line-height: 1.08;
+    text-align: left;
+  }
+
+  .hero__badge,
+  .chip--date {
+    align-self: flex-start;
+  }
+
+  .hero__cta-lead {
+    font-size: 17px;
+    text-align: left;
+  }
+
+  .hero__badge {
+    font-size: 14px;
+  }
+
+  .hero__note {
+    font-size: 15px;
+  }
+
+  .hero__form {
+    align-self: stretch;
+    width: min(520px, 100%);
+    padding: 20px;
+  }
+
+  .hero__copy > .hero__note,
+  .hero__tagline,
+  .hero__terms {
+    text-align: left;
+  }
+
+  .hero__terms {
+    font-size: 13px;
+  }
+
+  /* Com formulário a dobra fica mais alta: a foto ancora embaixo, sem crescer além do Victor em pé. */
+  .hero--form .hero__photo {
+    top: auto;
+    height: min(100%, 760px);
+  }
+
+  .sec {
+    padding: 72px 0;
+  }
+
+  .sec__inner {
+    gap: 30px;
+    width: min(1130px, calc(100% - 48px));
+  }
+
+  .sec__kicker {
+    margin-bottom: -18px;
+    font-size: 15px;
+  }
+
+  .sec__title {
+    font-size: 38px;
+    line-height: 1.12;
+  }
+
+  .sec__cta {
+    align-self: center;
+    width: min(520px, 100%);
+    min-height: 80px;
+    font-size: 23px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tcard {
+    gap: 12px;
+    padding: 28px 26px;
+  }
+
+  .tcard__title {
+    font-size: 16px;
+  }
+
+  .tcard__label {
+    font-size: 26px;
+  }
+
+  .tcard__text {
+    font-size: 17px;
+  }
+
+  .icon-list {
+    align-self: center;
+    gap: 14px;
+    max-width: 640px;
+  }
+
+  .icon-list li {
+    font-size: 18px;
+  }
+
+  .icon-list--cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 48px;
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+  }
+
+  .duo .icon-list {
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .duo__title {
+    font-size: 21px;
+  }
+
+  .letter {
+    padding: 72px 0;
+  }
+
+  .letter__inner {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+    width: min(1130px, calc(100% - 48px));
+  }
+
+  .letter__photo {
+    width: 380px;
+  }
+
+  .letter__title {
+    font-size: 36px;
+    line-height: 1.12;
+    text-align: left;
+  }
+
+  .letter__body p {
+    font-size: 17.5px;
+  }
+
+  .letter .sec__cta {
+    align-self: flex-start;
+  }
+
+  .closing {
+    padding: 72px 0 88px;
+  }
+
+  .closing__inner {
+    gap: 18px;
+  }
+
+  .closing__title {
+    font-size: 46px;
+  }
+
+  .closing__sub {
+    font-size: 15px;
+  }
+
+  .closing__lead {
+    font-size: 32px;
+  }
+
+  .closing .sec__cta {
+    width: 100%;
+  }
+}
+
+/* ---------- Fundo do topo: brilho dourado (copy A) ---------- */
+/* Gradiente abstrato: esticado na largura toda para os dois brilhos dos cantos aparecerem também no celular. */
+.page--fundo-brilho-dourado .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('../assets/bg-brilho-dourado-m.webp') 0 0 / 100% 100% no-repeat;
+}
+
+/* Celular: a faixa da foto nasce do brilho, sem corte. */
+.page--fundo-brilho-dourado .hero__photo::before {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+}
+
+.page--fundo-brilho-dourado .hero__photo::after {
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0) 0%, rgba(8, 9, 11, 0) 52%, var(--bg) 100%);
+}
+
+@media (min-width: 960px) {
+  .page--fundo-brilho-dourado .hero {
+    background: var(--bg);
+  }
+
+  .page--fundo-brilho-dourado .hero::before {
+    background: url('../assets/bg-brilho-dourado.webp') center / 100% 100% no-repeat;
+    opacity: 1;
+  }
+
+  .page--fundo-brilho-dourado .hero::after {
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0) calc(100% - 160px), var(--bg) 100%);
+  }
+}
+
+/* ---------- Fundo da seção do professor: painel dourado (copy B) ---------- */
+.page--prof-painel-dourado .prof::before {
+  background: url('../assets/bg-painel-dourado-m.webp') 88% center / cover no-repeat;
+  opacity: 1;
+}
+
+.page--prof-painel-dourado .prof::after {
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.55) 10%, rgba(8, 9, 11, 0.5) 50%, rgba(8, 9, 11, 0.55) 90%, var(--bg) 100%);
+}
+
+@media (min-width: 960px) {
+  .page--prof-painel-dourado .prof::before {
+    background-image: url('../assets/bg-painel-dourado.webp');
+    background-position: center;
+  }
+
+  .page--prof-painel-dourado .prof::after {
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.4) 12%, rgba(8, 9, 11, 0.2) 40%, rgba(8, 9, 11, 0.2) 84%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(8, 9, 11, 0.1) 0%, rgba(8, 9, 11, 0.55) 48%, rgba(8, 9, 11, 0.55) 100%);
+  }
+}
+
+/* Foto recortada (sem fundo) na seção do professor: só esmaece embaixo, sem cortar as laterais. */
+.prof__photo--recorte {
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
+}
+
+/* Foto comum com os selos dos destaques por cima (feitos em código). */
+.prof__photo--selos {
+  position: relative;
+  overflow: hidden;
+}
+
+.prof__photo--selos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selos {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selo {
+  position: absolute;
+  max-width: 41%;
+  padding: 8px 11px;
+  border: 1px solid rgba(253, 195, 5, 0.6);
+  border-radius: 12px;
+  background: rgba(8, 9, 11, 0.78);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.selo b {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.selo--1 { top: 6%; left: 5%; }
+.selo--2 { top: 42%; right: 5%; font-size: 15px; }
+.selo--3 { bottom: 22%; left: 5%; }
+.selo--4 { bottom: 7%; right: 5%; }
+
+@media (min-width: 960px) {
+  .selo {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .selo--2 {
+    font-size: 19px;
+  }
+}
+
+/* Foto de topo mais larga (braço aberto): no desktop fica com largura fixa, ancorada embaixo, sem invadir o texto. */
+@media (min-width: 960px) {
+  .hero__photo--larga img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 490px;
+    height: auto;
+  }
+}
+
+/* ---------- Primeira dobra: o botão do formulário sempre visível na primeira tela ---------- */
+.hero--form .hero__copy {
+  gap: 12px;
+}
+
+.hero--form .hero__logo {
+  width: min(214px, 70%);
+}
+
+.hero--form .lead-form--pagina {
+  gap: 8px;
+}
+
+.hero--form .lead-form--pagina .field__input {
+  min-height: 48px;
+}
+
+.hero--form .lead-form--pagina .lead-form__btn {
+  min-height: 60px;
+  margin-top: 4px;
+}
+
+/* A faixa parada do topo (Página F) cabe em uma linha no celular. */
+.ticker--fixo {
+  padding: 9px 12px;
+}
+
+.ticker--fixo .ticker__item {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 960px) {
+  .ticker--fixo {
+    padding: 10px 24px;
+  }
+
+  .ticker--fixo .ticker__item {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+
+  .hero.hero--form {
+    padding-top: 26px;
+  }
+
+  .hero--form .hero__logo {
+    width: 300px;
+  }
+
+  .hero--form .hero__copy {
+    gap: 14px;
+  }
+}
+
+/* Página F: o aviso "Preencha o formulário…" sai, os campos já dizem o que fazer; a faixa do topo fica mais baixa. */
+.hero--only .hero__form-lead {
+  display: none;
+}
+
+.ticker--fixo {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+@media (min-width: 960px) {
+  .hero.hero--form.hero--only {
+    padding-top: 16px;
+  }
+}
+
+/* ---------- Revisão da primeira dobra (padrão de página de captura): promessa/título antes do botão ---------- */
+/* Página F: logo, promessa, formulário; o nome do curso e a data ficam logo abaixo do botão. */
+.hero--only .hero__promise {
+  font-size: 16px;
+  line-height: 1.38;
+}
+
+.hero--only .hero__logo {
+  width: min(190px, 64%);
+}
+
+.hero--only .lead-form--pagina .field__input {
+  min-height: 46px;
+}
+
+/* Páginas I e J no celular: a data sobe para junto do título, antes do formulário. */
+.hero__data {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* Telas estreitas: o título das páginas I e J cabe em 3 linhas. */
+@media (max-width: 380px) {
+  .hero--form .hero__headline {
+    font-size: 23px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero__data {
+    justify-content: flex-start;
+  }
+
+  .hero--only .hero__promise {
+    font-size: 19px;
+  }
+
+  .hero--only .hero__logo {
+    width: 280px;
+  }
+}
+
+/* Página F: faixa do topo mais justa; em telas estreitas a promessa encolhe um pouco para o botão caber inteiro. */
+.ticker--fixo .ticker__item {
+  line-height: 1.3;
+}
+
+@media (max-width: 380px) {
+  .hero--only .hero__promise {
+    font-size: 15.5px;
+    line-height: 1.34;
+  }
+
+  .hero--only .hero__copy {
+    gap: 10px;
+  }
+}
+
+
+/* ---------- Ordem pedida: título, segundo texto (promessa/tópicos) e só então o botão ---------- */
+/* Seção do professor no celular: a arte dos destaques vem antes do texto. */
+@media (max-width: 959px) {
+  .prof .prof__photo {
+    order: -3;
+  }
+}
+
+/* ---------- Páginas da Meta: primeira dobra mais compacta (texto antes do botão, foto ainda aparecendo) ---------- */
+@media (max-width: 959px) {
+  [data-canal='meta'] .hero__inner {
+    padding-top: 14px;
+  }
+
+  [data-canal='meta'] .hero__copy {
+    gap: 10px;
+  }
+
+  [data-canal='meta'] .hero:not(.hero--form) .hero__logo {
+    width: min(206px, 66%);
+  }
+
+  [data-canal='meta'] .hero:not(.hero--form) .hero__promise {
+    font-size: 17px;
+    line-height: 1.34;
+  }
+
+  [data-canal='meta'] .hero__kicker {
+    font-size: 17px;
+  }
+
+  [data-canal='meta'] .bullets {
+    gap: 4px;
+    padding: 9px 12px;
+  }
+
+  [data-canal='meta'] .bullets li {
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.22;
+  }
+
+  [data-canal='meta'] .bullets li svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  [data-canal='meta'] .hero__cta-lead {
+    font-size: 13.5px;
+  }
+
+  [data-canal='meta'] .hero__cta {
+    min-height: 62px;
+    margin-top: 0;
+    font-size: 17.5px;
+  }
+
+  [data-canal='meta'] .chips {
+    gap: 7px;
+  }
+
+  [data-canal='meta'] .chip {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* Com formulário na página */
+  [data-canal='meta'] .hero--form .hero__promise {
+    font-size: 16px;
+    line-height: 1.34;
+  }
+
+  [data-canal='meta'] .hero--form .hero__headline {
+    font-size: 23px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__form {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__note {
+    font-size: 13px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .field__input {
+    min-height: 46px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .lead-form__btn {
+    min-height: 58px;
+  }
+}
+
+/* Data e selo "evento exclusivo" lado a lado quando couber (páginas I e J). */
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+@media (min-width: 960px) {
+  .hero__meta {
+    justify-content: flex-start;
+  }
+
+  [data-canal='meta'] .hero__copy {
+    gap: 14px;
+  }
+
+  [data-canal='meta'] .hero:not(.hero--form) .hero__logo {
+    width: 300px;
+  }
+
+  [data-canal='meta'] .hero__promise {
+    font-size: 20px;
+  }
+
+  [data-canal='meta'] .bullets {
+    gap: 6px;
+    padding: 13px 16px;
+  }
+
+  [data-canal='meta'] .bullets li {
+    font-size: 16.5px;
+  }
+
+  [data-canal='meta'] .hero__cta {
+    min-height: 70px;
+    margin-top: 2px;
+    font-size: 21px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__logo {
+    width: 250px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__promise {
+    font-size: 18px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__headline {
+    font-size: 28px;
+    text-wrap: balance;
+  }
+
+  [data-canal='meta'] .hero--form .hero__form {
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .field__input {
+    min-height: 42px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .lead-form__btn {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 959px) {
+  [data-canal='meta'] .hero--form .chip {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__promise {
+    font-size: 15.5px;
+    line-height: 1.32;
+  }
+
+  [data-canal='meta'] .hero--form .hero__badge {
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__copy {
+    gap: 9px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__logo {
+    width: min(196px, 64%);
+  }
+
+  [data-canal='meta'] .hero--only .hero__kicker {
+    font-size: 16px;
+    line-height: 1.18;
+  }
+}
+
+@media (max-width: 959px) {
+  [data-canal='meta'] .hero--form .hero__form {
+    gap: 7px;
+    padding: 10px 12px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .field__input {
+    min-height: 42px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .lead-form__btn {
+    min-height: 54px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__logo {
+    width: min(176px, 60%);
+  }
+}
+
+@media (max-width: 380px) {
+  [data-canal='meta'] .bullets li {
+    font-size: 13.5px;
+  }
+
+  [data-canal='meta'] .hero:not(.hero--form) .hero__promise {
+    font-size: 16px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__promise {
+    font-size: 15px;
+  }
+
+  [data-canal='meta'] .lp-hero__photo {
+    height: 208px;
+  }
+}
+
+@media (min-width: 960px) {
+  [data-canal='meta'] .hero.hero--form {
+    padding-top: 16px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__logo {
+    width: 220px;
+  }
+
+  [data-canal='meta'] .hero--form .lead-form--pagina .field__input {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 959px) {
+  [data-canal='meta'] .ticker--fixo {
+    padding: 5px 12px;
+  }
+
+  [data-canal='meta'] .ticker--fixo .ticker__item {
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  [data-canal='meta'] .hero--form .hero__inner {
+    padding-top: 10px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__copy {
+    gap: 8px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__logo {
+    width: min(164px, 58%);
+  }
+
+  [data-canal='meta'] .hero--form .hero__headline {
+    font-size: 22px;
+    line-height: 1.08;
+  }
+}
+
+@media (min-width: 960px) {
+  [data-canal='meta'] .hero--form .hero__copy {
+    gap: 11px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__promise {
+    font-size: 17px;
+  }
+
+  [data-canal='meta'] .hero--form .hero__form {
+    gap: 7px;
+    padding: 10px 14px;
+  }
+}
+
+/* ---------- Teste (A, D, G), celular: foto do Victor no topo da primeira dobra, logo sobre a base da foto ---------- */
+@media (max-width: 959px) {
+  .page--foto-topo .hero:not(.hero--form) .hero__inner {
+    padding-top: 0;
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__photo {
+    order: -1;
+    height: 204px;
+    margin-bottom: -58px;
+    background: radial-gradient(190px 170px at 50% 60%, rgba(253, 195, 5, 0.26), rgba(253, 195, 5, 0) 72%);
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__photo::before {
+    background-position: center 40%;
+    opacity: 0.7;
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__photo::after {
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0.3) 0%, rgba(8, 9, 11, 0) 22%, rgba(8, 9, 11, 0) 50%, var(--bg) 100%);
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__photo img {
+    height: 292px;
+    margin-top: 8px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 68%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 68%);
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page--foto-topo .hero:not(.hero--form) .hero__photo {
+    height: 172px;
+    margin-bottom: -50px;
+  }
+
+  .page--foto-topo .hero:not(.hero--form) .hero__photo img {
+    height: 250px;
+    margin-top: 6px;
+  }
+}
+
+
+/* ---------- Página H: arte do Victor com destaques no topo ---------- */
+.lead-form__btn-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.lead-form__btn-sub {
+  font-family: var(--font-body, inherit);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+/* ---------- Página H: Victor palestrando sobre o fundo de tribunal ---------- */
+.hero__palco--desktop {
+  display: none;
+}
+
+.hero__palco--celular {
+  position: relative;
+  height: 220px;
+  margin: -10px -20px 0;
+  overflow: hidden;
+  background: url('../assets/h-bg-tribunal-m.webp') center 30% / cover no-repeat;
+}
+
+.hero__palco--celular::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.25) 0%, rgba(8, 9, 11, 0) 30%, rgba(8, 9, 11, 0) 62%, var(--bg) 100%);
+  pointer-events: none;
+}
+
+.hero__palco-foto {
+  position: absolute;
+  bottom: -150px;
+  left: 50%;
+  z-index: 1;
+  width: auto;
+  height: 360px;
+  max-width: none;
+  transform: translateX(-46%);
+}
+
+.hero__palco-selo {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(253, 195, 5, 0.75);
+  border-radius: 10px;
+  background: rgba(10, 10, 12, 0.82);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hero__palco-selo strong {
+  color: var(--gold, #fdc305);
+}
+
+.hero__palco-selo--1 {
+  top: 92px;
+  left: 14px;
+  max-width: 122px;
+}
+
+.hero__palco-selo--2 {
+  top: 52px;
+  right: 14px;
+  max-width: 112px;
+}
+
+@media (max-width: 959px) {
+  .hero__palco--celular + .hero__logo {
+    position: relative;
+    z-index: 2;
+    margin-top: -30px;
+  }
+
+  .page--aulas .hero__palco--celular + .hero__logo {
+    width: min(170px, 56%);
+  }
+
+  .hero__palco--celular ~ .hero__promise {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__palco--celular {
+    height: 196px;
+  }
+
+  .hero__palco-foto {
+    height: 320px;
+    bottom: -134px;
+  }
+
+  .hero__palco-selo {
+    font-size: 10.5px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero__palco--celular {
+    display: none;
+  }
+
+  .page--aulas .hero.hero--form {
+    background:
+      linear-gradient(90deg, rgba(8, 9, 11, 0.92) 0%, rgba(8, 9, 11, 0.7) 40%, rgba(8, 9, 11, 0.1) 70%),
+      linear-gradient(180deg, rgba(8, 9, 11, 0) 70%, var(--bg) 100%),
+      url('../assets/h-bg-tribunal.webp') center / cover no-repeat;
+  }
+
+  .hero__palco--desktop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 520px;
+    pointer-events: none;
+  }
+
+  .hero__palco--desktop .hero__palco-foto {
+    bottom: 0;
+    height: 112%;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  }
+
+  .hero__palco--desktop .hero__palco-selo {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .hero__palco--desktop .hero__palco-selo--1 {
+    top: 46%;
+    left: 0;
+    max-width: 170px;
+  }
+
+  .hero__palco--desktop .hero__palco-selo--2 {
+    top: 28%;
+    right: 10px;
+    max-width: 150px;
+  }
+
+  .lead-form__btn-sub {
+    font-size: 12.5px;
+  }
+}
+
+/* Página H: celular, formulário compacto e coluna de texto no desktop. */
+@media (max-width: 959px) {
+  .page--aulas .hero--form .lead-form--pagina .field__input {
+    height: 44px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .page--aulas .hero--form .lead-form--pagina {
+    gap: 8px;
+  }
+
+  .page--aulas .hero--form .hero__form {
+    padding: 10px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page--aulas .hero--form .hero__copy {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 380px) {
+  .lead-form__btn-txt {
+    font-size: 16px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ---------- Página J: título em faixa dourada, formulário sem caixa ---------- */
+.hero__faixa {
+  position: relative;
+  align-self: center;
+  margin: 0;
+  padding: 7px 26px;
+  background: linear-gradient(180deg, #ffd84a 0%, #fdc305 55%, #e0a800 100%);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  color: #14110a;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero__faixa span {
+  display: block;
+  max-width: 290px;
+}
+
+.page--topo-faixa .hero__promise--forte {
+  color: #fff;
+  font-weight: 600;
+}
+
+.page--topo-faixa .hero--form .hero__form--aberto {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.page--topo-faixa .hero--form .hero__note {
+  margin-top: -2px;
+  font-size: 12.5px;
+}
+
+.page--topo-faixa .hero--form .hero__copy > .chip,
+.page--topo-faixa .hero--form .hero__copy > .chip--date {
+  align-self: center;
+}
+
+@media (max-width: 959px) {
+  .page--topo-faixa .hero--form .hero__promise--forte {
+    font-size: 17px;
+    line-height: 1.36;
+  }
+
+  .page--topo-faixa .hero--form .chip {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .page--topo-faixa .hero--form .lead-form--pagina .field__input {
+    height: 44px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .page--topo-faixa .hero--form .lead-form--pagina {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page--topo-faixa .hero--form .hero__promise--forte {
+    font-size: 16px;
+  }
+
+  .hero__faixa {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero__faixa {
+    align-self: flex-start;
+    padding: 9px 34px;
+    font-size: 17px;
+  }
+
+  .hero__faixa span {
+    max-width: 420px;
+  }
+
+  .page--topo-faixa .hero--form .hero__promise--forte {
+    font-size: 21px;
+  }
+
+  .page--topo-faixa .hero--form .hero__copy > .chip {
+    align-self: flex-start;
+  }
+}
+
+.hero__palco--celular {
+  height: 212px;
+}
+
+@media (min-width: 960px) {
+  .hero__palco--desktop {
+    top: 18px;
+  }
+
+  .hero__palco--desktop .hero__palco-foto {
+    height: 104%;
+  }
+}
+
+@media (min-width: 960px) {
+  .page--aulas .hero.hero--form::before {
+    background: url('../assets/h-bg-tribunal.webp') center 35% / cover no-repeat;
+    opacity: 1;
+  }
+
+  .page--aulas .hero.hero--form::after {
+    background:
+      linear-gradient(180deg, rgba(8, 9, 11, 0) 72%, var(--bg) 100%),
+      linear-gradient(90deg, var(--bg) 0%, rgba(8, 9, 11, 0.9) 36%, rgba(8, 9, 11, 0.25) 62%, rgba(8, 9, 11, 0.05) 100%);
+  }
+}
+
+/* ---------- Estilo "faixa" também nas páginas F e I ---------- */
+.hero__pill {
+  align-self: center;
+  margin: 0;
+  padding: 6px 16px;
+  border: 1px solid rgba(253, 195, 5, 0.6);
+  border-radius: 999px;
+  background: rgba(253, 195, 5, 0.08);
+  color: var(--gold, #fdc305);
+  font-family: var(--font-body, inherit);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .hero__pill {
+    align-self: flex-start;
+    font-size: 15px;
+  }
+}
+
+.page--topo-faixa .hero--only .hero__faixa span {
+  max-width: 320px;
+}
+
+.page--topo-faixa .lead-form__btn-txt {
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 959px) {
+  .page--topo-faixa .hero--form .lead-form--pagina .lead-form__btn {
+    min-height: 58px;
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page--topo-faixa .hero--only .hero__faixa span {
+    max-width: 480px;
+  }
+
+  .page--topo-faixa .hero--only .hero__copy {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 959px) {
+  .page--topo-faixa .lead-form--pagina .lead-form__btn {
+    padding-left: 10px;
+    padding-right: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .page--topo-faixa .lead-form__btn-txt {
+    font-size: 16.5px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .page--topo-faixa .lead-form__btn-sub {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .page--topo-faixa .lead-form__btn-txt {
+    font-size: 15px;
+  }
+}
+
+/* ---------- 19/12: celular no padrão da Meta A em todas ---------- */
+/* Botão que abre o popup: só no celular. No computador continua o formulário aberto. */
+.hero__cta--celular {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .hero--form .hero__copy > .hero__form {
+    display: none;
+  }
+
+  .hero--form .hero__cta--celular {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Foto do Victor no topo também nas páginas que tinham formulário (F, I, J). */
+  .page--foto-topo .hero.hero--form .hero__inner {
+    padding-top: 0;
+  }
+
+  .page--foto-topo .hero.hero--form .hero__photo {
+    display: flex;
+    order: -1;
+    height: 204px;
+    margin-bottom: -58px;
+    background: radial-gradient(190px 170px at 50% 60%, rgba(253, 195, 5, 0.26), rgba(253, 195, 5, 0) 72%);
+  }
+
+  .page--foto-topo .hero.hero--form .hero__photo::before {
+    background-position: center 40%;
+    opacity: 0.7;
+  }
+
+  .page--foto-topo .hero.hero--form .hero__photo::after {
+    background: linear-gradient(180deg, rgba(8, 9, 11, 0.3) 0%, rgba(8, 9, 11, 0) 22%, rgba(8, 9, 11, 0) 50%, var(--bg) 100%);
+  }
+
+  .page--foto-topo .hero.hero--form .hero__photo img {
+    height: 292px;
+    margin-top: 8px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 68%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 46%, transparent 68%);
+  }
+
+  .page--foto-topo .hero.hero--form .hero__copy {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page--foto-topo .hero.hero--form .hero__photo {
+    height: 172px;
+    margin-bottom: -50px;
+  }
+
+  .page--foto-topo .hero.hero--form .hero__photo img {
+    height: 250px;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page--foto-topo .hero:not(.hero--sem-foto) .hero__photo {
+    height: 160px;
+    margin-bottom: -48px;
+  }
+
+  .page--foto-topo .hero:not(.hero--sem-foto) .hero__photo img {
+    height: 236px;
+  }
+}

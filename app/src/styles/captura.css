@@ -1,0 +1,503 @@
+/* Página de captura. Primeiro o celular (390 px); o desktop entra a partir de 960 px. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+.page > main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* ---------- Faixa do topo ---------- */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  background: var(--deep);
+  border-bottom: 1px solid rgba(253, 195, 5, 0.4);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-run 18s linear infinite;
+}
+
+.ticker__item {
+  margin-right: 44px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@keyframes ticker-run {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Dobra 1 ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1130px;
+  margin: 0 auto;
+  padding: 22px 20px 0;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero__logo {
+  align-self: center;
+  width: min(254px, 80%);
+}
+
+.hero__kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.22;
+  color: var(--gold);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero__promise {
+  margin: 0;
+  font-size: 18.5px;
+  line-height: 1.4;
+  color: #dfe3ea;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.hero__promise strong {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hero__promise em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 13px 14px;
+  list-style: none;
+  border: 1px solid rgba(238, 242, 248, 0.16);
+  border-radius: 14px;
+  background: rgba(23, 25, 29, 0.72);
+}
+
+.bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.bullets strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bullets svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin-top: 0;
+}
+
+.hero__cta {
+  min-height: 72px;
+  margin-top: 4px;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 13px;
+  border: 1px solid rgba(253, 195, 5, 0.45);
+  border-radius: 12px;
+  background: rgba(253, 195, 5, 0.07);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Foto do Victor: no celular fica abaixo do texto e se dissolve na dobra 2. */
+.hero__photo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 310px;
+  margin: 0 -20px;
+  overflow: hidden;
+  background: radial-gradient(220px 200px at 50% 58%, rgba(253, 195, 5, 0.24), rgba(253, 195, 5, 0) 72%);
+}
+
+.hero__photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/bg-corredor.webp') center 78% / cover no-repeat;
+  opacity: 0.6;
+}
+
+.hero__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0) 22%, rgba(8, 9, 11, 0) 52%, var(--bg) 100%);
+}
+
+.hero__photo img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 310px;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+}
+
+/* ---------- Dobra 2: sobre o professor ---------- */
+.prof {
+  position: relative;
+  isolation: isolate;
+  flex-grow: 1;
+  overflow: hidden;
+  padding: 8px 20px 56px;
+  background: var(--bg);
+}
+
+.prof::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('../assets/bg-salao-pordosol-m.webp') center / cover no-repeat;
+  opacity: 0.9;
+}
+
+/* Sem linha divisória: o fundo nasce do preto da dobra 1. */
+.prof::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.94) 9%, rgba(8, 9, 11, 0.74) 26%, rgba(8, 9, 11, 0.8) 55%, rgba(8, 9, 11, 0.66) 90%, var(--bg) 100%);
+}
+
+.prof__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1130px;
+  margin: 0 auto;
+}
+
+.prof__kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-align: center;
+}
+
+.prof__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Arte do professor com os destaques: ocupa a largura toda no celular e se dissolve no fundo. */
+.prof__photo {
+  align-self: center;
+  width: min(100vw, 520px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.prof__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  order: -1; /* celular: o texto vem antes da foto */
+}
+
+.prof__kicker,
+.prof__title {
+  order: -2;
+}
+
+.prof__bio p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: justify;
+}
+
+.prof__bio .prof__lead {
+  color: var(--text);
+}
+
+.prof__cta {
+  min-height: 72px;
+  margin-top: 10px;
+  font-size: 19px;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 960px) {
+  .ticker {
+    padding: 12px 0;
+  }
+
+  .ticker__track {
+    animation-duration: 26s;
+  }
+
+  .hero {
+    padding: 44px 0 30px;
+    background: radial-gradient(620px 560px at 76% 52%, rgba(253, 195, 5, 0.2), rgba(253, 195, 5, 0) 70%), var(--bg);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    /* Posição fixa em relação ao centro: a porta iluminada fica atrás do Victor, não do texto. */
+    background: url('../assets/bg-salao.webp') calc(50% - 723px) -250px / auto 1300px no-repeat;
+    opacity: 0.8;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(8, 9, 11, 0) calc(100% - 300px), rgba(8, 9, 11, 0.7) calc(100% - 135px), var(--bg) 100%),
+      linear-gradient(90deg, var(--bg) 0%, rgba(8, 9, 11, 0.92) 34%, rgba(8, 9, 11, 0.3) 64%, rgba(8, 9, 11, 0.1) 100%),
+      linear-gradient(180deg, rgba(8, 9, 11, 0.75) 0%, rgba(8, 9, 11, 0) 24%);
+  }
+
+  .hero__inner {
+    width: min(1130px, calc(100% - 48px));
+    padding: 0;
+  }
+
+  .hero__copy {
+    align-items: flex-start;
+    gap: 20px;
+    width: min(630px, 58%);
+  }
+
+  .hero__logo {
+    align-self: flex-start;
+    width: 346px;
+  }
+
+  .hero__kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 23px;
+    text-align: left;
+  }
+
+  .hero__kicker::before {
+    content: '';
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--gold);
+  }
+
+  .hero__promise {
+    font-size: 22px;
+    text-align: left;
+  }
+
+  .bullets {
+    gap: 9px;
+    align-self: stretch;
+    padding: 18px 20px;
+  }
+
+  .bullets li {
+    font-size: 18.5px;
+  }
+
+  .bullets svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero__cta {
+    width: min(520px, 100%);
+    min-height: 84px;
+    margin-top: 6px;
+    font-size: 23px;
+    letter-spacing: 0.06em;
+  }
+
+  .chips {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .chip {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+
+  .hero__photo {
+    position: absolute;
+    /* Ocupa a dobra inteira: 22 px abaixo do topo até a base. Nunca corta a cabeça nem flutua. */
+    top: -22px;
+    right: 25px;
+    bottom: -30px;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    pointer-events: none;
+  }
+
+  .hero__photo::before,
+  .hero__photo::after {
+    display: none;
+  }
+
+  .hero__photo img {
+    height: 100%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  }
+
+  .prof {
+    padding: 40px 0 88px;
+  }
+
+  .prof::before {
+    background-image: url('../assets/bg-salao-pordosol.webp');
+    background-position: 50% 60%;
+  }
+
+  .prof::after {
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(8, 9, 11, 0.92) 10%, rgba(8, 9, 11, 0.35) 36%, rgba(8, 9, 11, 0.35) 84%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(8, 9, 11, 0.25) 0%, rgba(8, 9, 11, 0.82) 44%, rgba(8, 9, 11, 0.82) 100%);
+  }
+
+  .prof__inner {
+    width: min(1130px, calc(100% - 48px));
+    display: grid;
+    grid-template-columns: 468px minmax(0, 1fr);
+    column-gap: 64px;
+    row-gap: 14px;
+    align-content: center;
+  }
+
+  .prof__inner > * {
+    grid-column: 2;
+    order: 0;
+  }
+
+  .prof__photo {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 468px;
+    height: 624px;
+    margin: 0;
+  }
+
+  .prof__kicker {
+    align-self: end;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .prof__title {
+    margin-bottom: 6px;
+    font-size: 38px;
+    line-height: 1.12;
+    text-align: left;
+  }
+
+  .prof__bio p {
+    font-size: 17px;
+  }
+
+  .prof__cta {
+    width: min(520px, 100%);
+    min-height: 80px;
+    margin-top: 14px;
+    font-size: 23px;
+  }
+
+  .footer {
+    padding: 28px 0;
+  }
+}
